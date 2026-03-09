@@ -1,0 +1,219 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,500;1,900&display=swap');
+
+*{
+    font-family: 'Poppins',cursive;
+}
+
+body{
+    color: azure;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: black;
+    text-align: center;
+}
+
+/* BOTON */
+
+.botones{
+    padding: 9px;
+    border-radius: 80px;
+    background-color: transparent;
+    border: none;
+}
+
+.botones a{
+    background-color: transparent;
+    padding: 12px 25px;
+    border-radius: 80px;
+    border: 2px solid #39c6d6;
+    color: #39c6d6;
+    font-weight: bold;
+    letter-spacing: 2px;
+    transition: 0.3s;
+    box-shadow: 
+        0 0 5px #39c6d6,
+        0 0 20px #39c6d6;
+}
+
+/* efecto neon boton */
+
+.botones a:hover{
+    color: #fff;
+    box-shadow:
+        0 0 10px #39c6d6,
+        0 0 40px #39c6d6,
+        0 0 80px #39c6d6;
+}
+
+/* TITULO */
+
+.greetings{
+    font-size: 7rem;
+    font-weight: 900;
+}
+
+.greetings > span{
+    animation: glow 2.5s ease-in-out infinite;
+}
+
+/* espacio entre palabras */
+
+.space{
+    width: 40px;
+    display: inline-block;
+}
+
+/* ANIMACION LETRAS */
+
+@keyframes glow{
+    0%, 100%{
+        color: #fff;
+        text-shadow:
+        0 0 12px #39c6d6,
+        0 0 50px #39c6d6,
+        0 0 100px #39c6d6;
+    }
+    10%, 90%{
+        color: #111;
+        text-shadow: none;
+    }
+}
+
+/* delays letras */
+
+.greetings > span:nth-child(1){animation-delay:0s;}
+.greetings > span:nth-child(2){animation-delay:.2s;}
+.greetings > span:nth-child(3){animation-delay:.4s;}
+.greetings > span:nth-child(4){animation-delay:.6s;}
+.greetings > span:nth-child(5){animation-delay:.8s;}
+.greetings > span:nth-child(6){animation-delay:1s;}
+.greetings > span:nth-child(7){animation-delay:1.2s;}
+.greetings > span:nth-child(8){animation-delay:1.4s;}
+.greetings > span:nth-child(9){animation-delay:1.6s;}
+.greetings > span:nth-child(10){animation-delay:1.8s;}
+.greetings > span:nth-child(11){animation-delay:2s;}
+
+/* DESCRIPCION */
+
+.description{
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: neonText 2s ease forwards;
+    animation-delay: 3s;
+}
+
+/* animacion neon texto */
+
+@keyframes neonText{
+
+    0%{
+        opacity:0;
+        text-shadow:none;
+    }
+
+    50%{
+        opacity:1;
+        text-shadow:
+        0 0 5px #fff,
+        0 0 10px #39c6d6,
+        0 0 20px #39c6d6;
+    }
+
+    70%{
+        text-shadow:none;
+    }
+
+    100%{
+        opacity:1;
+        color:#fff;
+        text-shadow:
+        0 0 10px #39c6d6,
+        0 0 40px #39c6d6,
+        0 0 80px #39c6d6;
+    }
+}
+
+/* BOTON APARECE DESPUES */
+
+.button{
+    opacity:0;
+    animation: showButton 2s forwards;
+    animation-delay:4s;
+}
+
+@keyframes showButton{
+
+    from{
+        opacity:0;
+        transform: translateY(20px);
+    }
+
+    to{
+        opacity:1;
+        transform: translateY(0);
+    }
+}
+
+.button a{
+    text-decoration: none;
+    font-size: 1rem;
+}
+
+/* ======================= */
+/* RESPONSIVE */
+/* ======================= */
+
+@media screen and (max-width:768px){
+
+    .greetings{
+        font-size:4rem;
+        text-align:center;
+    }
+
+    .space{
+        width:20px;
+    }
+
+    .description{
+        font-size:1.3rem;
+        padding:0 20px;
+    }
+
+    .botones a{
+        padding:10px 20px;
+        font-size:0.9rem;
+    }
+
+}
+
+/* celulares pequeños */
+
+/* RESPONSIVE */
+
+@media screen and (max-width:574px){
+
+    .greetings{
+        font-size:3rem;
+        text-align:center;
+        white-space:nowrap;
+    }
+
+    .space{
+        width:10px;
+    }
+
+    .description{
+        font-size:1.2rem;
+        padding:0 15px;
+    }
+
+    .botones a{
+        font-size:0.9rem;
+    }
+
+}
